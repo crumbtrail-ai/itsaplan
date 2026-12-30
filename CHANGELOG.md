@@ -1,5 +1,42 @@
 # Changelog
 
+## [2.3.0](https://github.com/croffasia/itsaplan/compare/v2.2.0...v2.3.0) (2026-12-30)
+
+
+### Features
+
+* add a team timezone for cycles and accept issues in past cycles ([#1456](https://github.com/croffasia/itsaplan/issues/1456)) ([769d75b](https://github.com/croffasia/itsaplan/commit/769d75bf3e8309fd5d7a57277436bb1c326c4349))
+* add Dialog option to Open issues in account preference ([#1359](https://github.com/croffasia/itsaplan/issues/1359)) ([107bf96](https://github.com/croffasia/itsaplan/commit/107bf96340efa7f99be3dcbbe8c4111608b513c2))
+* add Facebook tools for agents to publish on a Page, manage comments and read insights ([#1457](https://github.com/croffasia/itsaplan/issues/1457)) ([6a6bb92](https://github.com/croffasia/itsaplan/commit/6a6bb927d403d792992c182e65526d3db8a2d733))
+* add internal comments and separate role permissions for comments and attachments ([#1496](https://github.com/croffasia/itsaplan/issues/1496)) ([7488ef8](https://github.com/croffasia/itsaplan/commit/7488ef831509a5f77e97740290a1ddc230e3cf50))
+* add rolling due date filters to saved views ([#1364](https://github.com/croffasia/itsaplan/issues/1364)) ([c78120a](https://github.com/croffasia/itsaplan/commit/c78120ac3d962cd33ed025c475f254577c80a70e))
+* add YouTube tools for agents to publish videos and manage comments, playlists, captions and analytics ([#1452](https://github.com/croffasia/itsaplan/issues/1452)) ([9edd65a](https://github.com/croffasia/itsaplan/commit/9edd65aab4ead9d7c34c64036063643a60784726))
+* share agent skills across teams in a workspace ([#1355](https://github.com/croffasia/itsaplan/issues/1355)) ([39d38c2](https://github.com/croffasia/itsaplan/commit/39d38c2f679cf04cd6193af3b43f7c5a5d654c17))
+* **web:** create issues from links, photos and files shared to the installed app ([#1342](https://github.com/croffasia/itsaplan/issues/1342)) ([ba2e344](https://github.com/croffasia/itsaplan/commit/ba2e34445ac9b6345d28b2fc19f41cab886e4241))
+* **web:** group Kanban cards by parent issue ([#1390](https://github.com/croffasia/itsaplan/issues/1390)) ([4a35d07](https://github.com/croffasia/itsaplan/commit/4a35d078c7a34e8e8680ce31a55599ee800e5e7c))
+* **web:** link empty sections and settings to the documentation ([#1395](https://github.com/croffasia/itsaplan/issues/1395)) ([f8b3258](https://github.com/croffasia/itsaplan/commit/f8b32580be75b64ba19ce42bda87baec9e6d60c3))
+
+
+### Improvements
+
+* filter issues by initiative label and open linked initiatives ([#1357](https://github.com/croffasia/itsaplan/issues/1357)) ([2ae0e10](https://github.com/croffasia/itsaplan/commit/2ae0e1071b48a3492237f6a4434ccb82153a585a))
+* resume external agent sessions across issue, document and initiative runs ([#1348](https://github.com/croffasia/itsaplan/issues/1348)) ([02b6b5c](https://github.com/croffasia/itsaplan/commit/02b6b5c0375c0e8211bdc634859df9dc8b212188))
+* **web:** add one-click MCP setup for Claude, Grok Build and VS Code ([#1384](https://github.com/croffasia/itsaplan/issues/1384)) ([a8f669a](https://github.com/croffasia/itsaplan/commit/a8f669aa69abbca9584414969341fbbafab117b9))
+* **web:** add several members to a project at once ([#1358](https://github.com/croffasia/itsaplan/issues/1358)) ([ffe0331](https://github.com/croffasia/itsaplan/commit/ffe03318318f19e14cf7eeeacd6a5e71241e0e49))
+* **web:** open workspace and team settings menus from a button on small screens ([#1396](https://github.com/croffasia/itsaplan/issues/1396)) ([c4bfb95](https://github.com/croffasia/itsaplan/commit/c4bfb95dd04a73c8fbea0c57fed393a928ff6d26))
+
+
+### Bug Fixes
+
+* **agents:** prevent repeated tool calls, keep approval schedules and refresh waiting attempts ([#1387](https://github.com/croffasia/itsaplan/issues/1387)) ([4981824](https://github.com/croffasia/itsaplan/commit/49818249a7b359b849b86e26fb903c8bdd560b36))
+* **api:** keep a project owner during concurrent membership changes ([#1362](https://github.com/croffasia/itsaplan/issues/1362)) ([279ae7e](https://github.com/croffasia/itsaplan/commit/279ae7edee70805bf87dd9e8aa82e598f5236887))
+* **api:** keep cycle reports on UTC day boundaries ([#1389](https://github.com/croffasia/itsaplan/issues/1389)) ([25d783d](https://github.com/croffasia/itsaplan/commit/25d783d280b5b8e38d5dec2e6c874edda1b67b8a))
+* **api:** let agents on OpenAI models clear issue fields ([#1347](https://github.com/croffasia/itsaplan/issues/1347)) ([ca740bb](https://github.com/croffasia/itsaplan/commit/ca740bb3310fca2a99c24611948224895adc068d))
+* **api:** preserve concurrent issue changes during cycle rollover ([#1392](https://github.com/croffasia/itsaplan/issues/1392)) ([d00a9a5](https://github.com/croffasia/itsaplan/commit/d00a9a56df142d1f89cdae8b7230bb55e9572291))
+* **api:** use UTC day boundaries for burnup charts ([#1360](https://github.com/croffasia/itsaplan/issues/1360)) ([65644b3](https://github.com/croffasia/itsaplan/commit/65644b32651191c04719a4a1979670a198f71839))
+* correct imported links, files, dates, watchers and cycles, and skip subtask rules when off ([#1379](https://github.com/croffasia/itsaplan/issues/1379)) ([8d8b9c2](https://github.com/croffasia/itsaplan/commit/8d8b9c2524d63258dbe6529ed7cac5531383c85b))
+* **web:** prevent duplicate view saves and stale redirects ([#1356](https://github.com/croffasia/itsaplan/issues/1356)) ([e3c0ed1](https://github.com/croffasia/itsaplan/commit/e3c0ed1093f2fb45d9c7c83be22dc92c18b11018))
+
 ## [2.2.0](https://github.com/croffasia/itsaplan/compare/v2.1.0...v2.2.0) (2026-12-28)
 
 

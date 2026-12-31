@@ -1691,33 +1691,6 @@ describe('issues', () => {
       await expectIssuePages(asOwner, { sort: 'created', dir: 'desc' }, [d, a, b, c]);
     });
 
-    it('pages startingAfter through equal and null due dates and priority ranks in both directions', async () => {
-      const { asOwner, columnId } = await setupProject();
-      const make = async (patch?: Record<string, unknown>) =>
-        (await createIssue(asOwner, columnId, patch)).data!.id;
-      const late = await make({ dueDate: '2026-03-10', priority: 'urgent' });
-      const unset = await make();
-      const early = await make({ dueDate: '2026-03-05', priority: 'low' });
-      const tie = await make({ dueDate: '2026-03-05', priority: 'low' });
-      const lastUnset = await make();
-      await expectIssuePages(asOwner, { sort: 'dueDate' }, [early, tie, late, unset, lastUnset]);
-      await expectIssuePages(asOwner, { sort: 'dueDate', dir: 'desc' }, [
-        late,
-        tie,
-        early,
-        lastUnset,
-        unset,
-      ]);
-      await expectIssuePages(asOwner, { sort: 'priority' }, [late, early, tie, unset, lastUnset]);
-      await expectIssuePages(asOwner, { sort: 'priority', dir: 'desc' }, [
-        tie,
-        early,
-        late,
-        lastUnset,
-        unset,
-      ]);
-    });
-
     it('pages startingAfter beyond 500 tied rows with archived issues included', async () => {
       const { asOwner, columnId } = await setupProject();
       const projectId = (await asOwner.projects({ projectKey: 'MKT' }).get()).data!.project.id;

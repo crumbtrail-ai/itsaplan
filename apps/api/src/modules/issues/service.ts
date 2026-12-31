@@ -716,9 +716,7 @@ export async function filterIssues(
     base.innerJoin(
       anchor,
       sql`${issue.id} = ${anchor.id}
-        or ${value} ${after} ${anchor.value}
-        or (${value} is null and ${anchor.value} is not null)
-        or (${value} is not distinct from ${anchor.value} and ${issue.id} ${after} ${anchor.id})`,
+        or (${value}, ${issue.id}) ${after} (${anchor.value}, ${anchor.id})`,
     );
     if (limit !== undefined) limit += 1;
   }

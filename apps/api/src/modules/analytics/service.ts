@@ -15,7 +15,7 @@ import {
   team,
   type ActivityPayload,
 } from '@repo/db';
-import { and, desc, eq, gte, inArray, isNull, isNotNull, lt, sql, type SQL } from 'drizzle-orm';
+import { and, desc, eq, gte, inArray, isNotNull, lt, sql, type SQL } from 'drizzle-orm';
 import { HttpError, iso } from '#shared/lib';
 import type { AgentRunTrigger } from '#modules/agents/model';
 import type { ActorSource } from '#modules/issues/activity';
@@ -83,10 +83,9 @@ export interface StatsDto {
 
 const OPEN_STATES = sql`${projectColumn.stateType} NOT IN ('completed', 'canceled')`;
 
-// Archived issues are off the board, so the current figures leave them out. A closing
-// still counts: archiving does not undo it.
+// The issues every figure counts.
 function onBoard(projectIds: number[]) {
-  return and(inArray(issue.projectId, projectIds), isNull(issue.archivedAt));
+  return inArray(issue.projectId, projectIds);
 }
 
 export async function getStats(projectIds: number[]): Promise<StatsDto> {
@@ -164,7 +163,7 @@ export async function getBreakdown(
         count: sql<number>`count(${issue.id})::int`,
       })
       .from(projectColumn)
-      .leftJoin(issue, and(eq(issue.columnId, projectColumn.id), isNull(issue.archivedAt), inCycle))
+      .leftJoin(issue, and(eq(issue.columnId, projectColumn.id), inCycle))
       .where(inArray(projectColumn.projectId, projectIds))
       .groupBy(projectColumn.id)
       .orderBy(projectColumn.position, projectColumn.id);

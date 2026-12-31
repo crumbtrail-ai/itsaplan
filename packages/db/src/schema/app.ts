@@ -2236,6 +2236,8 @@ export const issue = pgTable(
     // moment the link reads as revoked everywhere, and the api's share-expiry sweep
     // clears the token.
     shareExpiresAt: timestamp('share_expires_at', { withTimezone: true }),
+    // Marks the few issues a plan is told by.
+    isMilestone: boolean('is_milestone').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -2269,7 +2271,6 @@ export const issue = pgTable(
     // Back the text search: a trigram index serves ~* for a word of three letters or
     // more, and <% for a title word typed with a typo.
     index('issue_title_trgm_idx').using('gin', t.title.op('gin_trgm_ops')),
-    index('issue_description_trgm_idx').using('gin', t.description.op('gin_trgm_ops')),
   ],
 );
 

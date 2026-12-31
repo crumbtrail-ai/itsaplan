@@ -1,6 +1,6 @@
 import type { SQL } from 'drizzle-orm';
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { authContext } from '#shared/auth-context';
 import { assertMcpAllowed, entityGuard } from '#shared/guards';
 import { assertInitiativeAction } from '#modules/initiatives/access';
@@ -364,7 +364,7 @@ export const attachmentRoutes = new Elysia({
       if (await inComments()) {
         await hideAttachment(existing);
         await removeAttachmentEmbeds(existing.issueId, existing.publicId);
-        return noContent();
+        return emptyAnswer();
       }
       const row = await deleteAttachmentByPublicId(params.publicId);
       if (!row) throw new HttpError(404, 'Attachment not found');
@@ -374,7 +374,7 @@ export const attachmentRoutes = new Elysia({
       // Row is already gone; a failed object delete only orphans bytes, so don't
       // fail the request over it.
       await deleteAttachmentObject(row.s3Key);
-      return noContent();
+      return emptyAnswer();
     },
     {
       attachment: 'delete',

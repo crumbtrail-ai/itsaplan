@@ -1,6 +1,6 @@
 import { Elysia, t } from 'elysia';
 import { mcpTool } from '#mcp/generate';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { paginate } from '#shared/pagination';
 import { HttpError, rethrowDuplicate } from '#shared/lib';
@@ -212,7 +212,7 @@ export const roleRoutes = new Elysia({ name: 'roles', detail: { tags: ['Roles'] 
       }
 
       await deleteRole(membership.teamId, params.roleId, targetRoleId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: roleParams,

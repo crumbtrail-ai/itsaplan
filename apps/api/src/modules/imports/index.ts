@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { authContext } from '#shared/auth-context';
 import { guards, entityGuard } from '#shared/guards';
 import { HttpError } from '#shared/lib';
@@ -84,7 +84,7 @@ export const importRoutes = new Elysia({
     '/imports/:importId/cancel',
     async ({ params }) => {
       await cancelImport(params.importId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: importIdParams,

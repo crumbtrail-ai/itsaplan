@@ -493,7 +493,7 @@ export async function updateComment(
   if (!before) throw new HttpError(404, 'Comment not found');
   const [row] = await db
     .update(issueActivity)
-    .set({ body, editedAt: new Date() })
+    .set({ body })
     .where(eq(issueActivity.id, commentId))
     .returning();
   if (!row) throw new HttpError(404, 'Comment not found');

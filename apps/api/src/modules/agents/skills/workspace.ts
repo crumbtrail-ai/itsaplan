@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { HttpError } from '#shared/lib';
@@ -163,7 +163,7 @@ export const workspaceSkillRoutes = new Elysia({
     async ({ params, standing }) => {
       const ok = await deleteSkill(params.skillId, { workspaceId: standing.workspaceId });
       if (!ok) throw new HttpError(404, 'Skill not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: workspaceSkillParams,

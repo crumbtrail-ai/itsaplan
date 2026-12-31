@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
 import { HttpError } from '#shared/lib';
@@ -184,7 +184,7 @@ export const notificationRoutes = new Elysia({
       const read = body?.read ?? true;
       const ok = await setNotificationRead(userId, params.id, read, isMcpRequest(request.headers));
       if (!ok) throw new HttpError(404, 'Notification not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: notificationParams,
@@ -206,7 +206,7 @@ export const notificationRoutes = new Elysia({
       if (until && Number.isNaN(until.getTime())) throw new HttpError(400, 'Invalid snooze time');
       const ok = await snoozeNotification(userId, params.id, until);
       if (!ok) throw new HttpError(404, 'Notification not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: notificationParams,
@@ -225,7 +225,7 @@ export const notificationRoutes = new Elysia({
       const userId = requireUser(user).id;
       const ok = await deleteNotification(userId, params.id);
       if (!ok) throw new HttpError(404, 'Notification not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: notificationParams,

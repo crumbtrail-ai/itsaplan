@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards, entityGuard } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { HttpError } from '#shared/lib';
@@ -134,7 +134,7 @@ export const actionRoutes = new Elysia({ name: 'actions', detail: { tags: ['Acti
     '/actions/:actionId',
     async ({ params }) => {
       await deleteAction(params.actionId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: actionParams,

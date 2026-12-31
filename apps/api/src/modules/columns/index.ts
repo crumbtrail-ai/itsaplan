@@ -1,6 +1,6 @@
 import { Elysia, t } from 'elysia';
 import { mcpTool } from '#mcp/generate';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { authContext } from '#shared/auth-context';
 import { guards } from '#shared/guards';
 import { assertPermission, requireUser } from '#shared/access';
@@ -109,7 +109,7 @@ export const columnRoutes = new Elysia({ name: 'columns', detail: { tags: ['Colu
         await assertPermission(project.id, user, 'work_items', action);
       }
       await deleteColumn(params.columnId, project.id, body, requireUser(user).id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       body: deleteColumnBody,

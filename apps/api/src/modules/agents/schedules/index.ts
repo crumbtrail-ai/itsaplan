@@ -2,7 +2,7 @@ import { Elysia, t } from 'elysia';
 import { authContext } from '#shared/auth-context';
 import { guards, requiresPermission } from '#shared/guards';
 import { requireUser } from '#shared/access';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { HttpError, rethrowDuplicate } from '#shared/lib';
 import { accessErrors, commonErrors, errors } from '#shared/responses';
 import { mcpTool } from '#mcp/generate';
@@ -301,7 +301,7 @@ export const agentScheduleRoutes = new Elysia({
       if (!(await deleteAgentSchedule(project.id, params.scheduleId, requireUser(user).id))) {
         throw new HttpError(404, 'Schedule not found');
       }
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: scheduleParams,

@@ -3,7 +3,7 @@ import { getScimSettings, rotateScimToken, setScimSettings } from '@repo/auth';
 import { requireUser } from '#shared/access';
 import { authContext } from '#shared/auth-context';
 import { guards } from '#shared/guards';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { HttpError } from '#shared/lib';
 import { accessErrors, errors } from '#shared/responses';
 import { SCIM_BASE_URL } from '#modules/scim/resource';
@@ -127,7 +127,7 @@ export const workspaceRoutes = new Elysia({ name: 'workspaces', detail: { tags: 
     '/workspaces/:workspaceId/avatar',
     async ({ standing }) => {
       await clearWorkspaceAvatar(standing.workspaceId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       workspaceManager: true,
@@ -141,7 +141,7 @@ export const workspaceRoutes = new Elysia({ name: 'workspaces', detail: { tags: 
     '/workspaces/:workspaceId',
     async ({ standing }) => {
       await deleteWorkspace(standing.workspaceId, standing.userId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       workspaceOwner: true,
@@ -268,7 +268,7 @@ export const workspaceRoutes = new Elysia({ name: 'workspaces', detail: { tags: 
     '/workspaces/:workspaceId/managers/:userId',
     async ({ standing, params }) => {
       await removeAdmin(standing.workspaceId, params.userId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       workspaceOwner: true,

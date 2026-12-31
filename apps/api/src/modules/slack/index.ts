@@ -1,7 +1,7 @@
 import { Elysia, t } from 'elysia';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { errors } from '#shared/responses';
 import { SlackAccountResponse, SlackLinkCompleteBody, SlackLinkStartResponse } from './model';
 import { completeSlackLink, getSlackAccounts, startSlackLink, unlinkSlack } from './service';
@@ -38,7 +38,7 @@ export const slackRoutes = new Elysia({ name: 'slack', detail: { tags: ['Slack']
     '/slack/accounts/:slackTeamId',
     async ({ params, user }) => {
       await unlinkSlack(requireUser(user).id, params.slackTeamId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       response: { 204: t.Void(), ...errors(401) },
@@ -50,7 +50,7 @@ export const slackRoutes = new Elysia({ name: 'slack', detail: { tags: ['Slack']
     '/slack/accounts/complete',
     async ({ user, body }) => {
       await completeSlackLink(requireUser(user).id, body.code, body.state);
-      return noContent();
+      return emptyAnswer();
     },
     {
       body: SlackLinkCompleteBody,

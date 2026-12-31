@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { HttpError } from '#shared/lib';
 import { commonErrors } from '#shared/responses';
@@ -86,7 +86,7 @@ export const issueTemplateRoutes = new Elysia({
     async ({ project, params }) => {
       const deleted = await deleteIssueTemplate(project.id, params.templateId);
       if (!deleted) throw new HttpError(404, 'Issue template not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: templateParams,

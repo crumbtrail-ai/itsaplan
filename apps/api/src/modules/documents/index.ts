@@ -18,7 +18,7 @@ import { workspaceParams } from '#modules/workspaces/model';
 import { spaceSharingEnabled } from '#modules/workspaces/service';
 import { cancelMovedApprovals } from '#modules/agents/approvals/decide';
 import { emitRunsCanceled } from '#modules/agents/core/run-finished';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { HttpError } from '#shared/lib';
 import { isMcpRequest } from '#shared/mcp-request';
 import { mcpImageTool, mcpTool } from '#mcp/generate';
@@ -711,7 +711,7 @@ export const documentRoutes = new Elysia({
         headers: request.headers,
       });
       if (!removed) throw new HttpError(404, 'Document link not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       document: 'edit',
@@ -791,7 +791,7 @@ export const documentRoutes = new Elysia({
         userId: current.id,
       });
       if (!removed) throw new HttpError(404, 'Document link not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       document: 'edit',
@@ -1026,7 +1026,7 @@ export const documentRoutes = new Elysia({
       );
       if (!asset) throw new HttpError(404, 'Asset not found');
       await deleteAttachmentObject(asset.s3Key);
-      return noContent();
+      return emptyAnswer();
     },
     {
       document: 'delete',
@@ -1497,7 +1497,7 @@ export const documentRoutes = new Elysia({
       );
       if (!assetKeys) throw new HttpError(404, 'Document not found');
       await Promise.all(assetKeys.map(deleteAttachmentObject));
-      return noContent();
+      return emptyAnswer();
     },
     {
       document: 'delete',

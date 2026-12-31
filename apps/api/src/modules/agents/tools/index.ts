@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { HttpError } from '#shared/lib';
@@ -126,7 +126,7 @@ export const agentToolRoutes = new Elysia({
     async ({ params, membership }) => {
       const ok = await deleteAgentTool(params.agentToolId, membership.teamId);
       if (!ok) throw new HttpError(404, 'Configured tool not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: toolParams,

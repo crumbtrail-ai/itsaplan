@@ -4,7 +4,7 @@ import { teamParams } from '#modules/teams/model';
 import { requireBrowserSession, requireUser, type AuthUser } from '#shared/access';
 import { authContext } from '#shared/auth-context';
 import { guards } from '#shared/guards';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { HttpError } from '#shared/lib';
 import { paginate } from '#shared/pagination';
 import { accessErrors, commonErrors, errors } from '#shared/responses';
@@ -169,7 +169,7 @@ export const agentApprovalRoutes = new Elysia({
       const userId = await requirePerson(user, request);
       await assertDecides(params.approvalId, userId);
       await assign(params.approvalId, body.userId, userId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: approvalParams,
@@ -222,7 +222,7 @@ export const agentApprovalRoutes = new Elysia({
     async ({ membership, body, user, request }) => {
       await requirePerson(user, request);
       await setRules(membership.teamId, body.actions, body.ask);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: teamParams,

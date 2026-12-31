@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards, entityGuard, requiresPermission, assertReachable } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { assertPermission, getProjectAccess, requireUser, type AuthUser } from '#shared/access';
@@ -198,7 +198,7 @@ export const viewRoutes = new Elysia({ name: 'views', detail: { tags: ['Views'] 
     '/views/:viewId/favorite',
     async ({ params, user }) => {
       await addFavorite(requireUser(user).id, 'view', params.viewId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: viewParams,
@@ -215,7 +215,7 @@ export const viewRoutes = new Elysia({ name: 'views', detail: { tags: ['Views'] 
     '/views/:viewId/favorite',
     async ({ params, user }) => {
       await removeFavorite(requireUser(user).id, 'view', params.viewId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: viewParams,
@@ -263,7 +263,7 @@ export const viewRoutes = new Elysia({ name: 'views', detail: { tags: ['Views'] 
       const view = await getView(params.viewId, userId);
       if (view?.isPrivate) throw new HttpError(400, 'A private view is deleted, not hidden');
       await setViewHidden(params.viewId, userId, true);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: viewParams,
@@ -283,7 +283,7 @@ export const viewRoutes = new Elysia({ name: 'views', detail: { tags: ['Views'] 
       const view = await getView(params.viewId, userId);
       if (view?.isPrivate) throw new HttpError(400, 'A private view is deleted, not hidden');
       await setViewHidden(params.viewId, userId, false);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: viewParams,
@@ -301,7 +301,7 @@ export const viewRoutes = new Elysia({ name: 'views', detail: { tags: ['Views'] 
     async ({ params, user, request }) => {
       await resolveView(params.viewId, user, request, 'delete');
       await deleteView(params.viewId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: viewParams,

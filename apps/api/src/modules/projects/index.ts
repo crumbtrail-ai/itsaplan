@@ -1,6 +1,6 @@
 import { Elysia, t } from 'elysia';
 import { mcpCompactTool, mcpTool } from '#mcp/generate';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { paginate } from '#shared/pagination';
 import { HttpError } from '#shared/lib';
 import { authContext } from '#shared/auth-context';
@@ -345,7 +345,7 @@ export const projectRoutes = new Elysia({ name: 'projects', detail: { tags: ['Pr
     '/projects/:projectKey',
     async ({ project }) => {
       await deleteProject(project.id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       permission: ['danger_zone', 'delete'],

@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { HttpError } from '#shared/lib';
@@ -230,7 +230,7 @@ export const integrationRoutes = new Elysia({
     async ({ params, membership }) => {
       const ok = await deleteCredential(params.credentialId, membership.teamId);
       if (!ok) throw new HttpError(404, 'Credential not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: credentialParams,

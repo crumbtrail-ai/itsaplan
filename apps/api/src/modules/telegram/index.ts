@@ -2,7 +2,7 @@ import { Elysia, t } from 'elysia';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
 import { errors } from '#shared/responses';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { TelegramAccountResponse, TelegramLinkStartResponse } from './model';
 import { getTelegramAccounts, startTelegramLink, unlinkTelegram } from './service';
 
@@ -38,7 +38,7 @@ export const telegramRoutes = new Elysia({ name: 'telegram', detail: { tags: ['T
     '/telegram/accounts/:bot',
     async ({ params, user }) => {
       await unlinkTelegram(requireUser(user).id, params.bot);
-      return noContent();
+      return emptyAnswer();
     },
     {
       response: { 204: t.Void(), ...errors(401) },

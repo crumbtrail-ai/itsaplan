@@ -1,6 +1,6 @@
 import { Elysia, t } from 'elysia';
 import { mcpTool } from '#mcp/generate';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { HttpError, rethrowDuplicate } from '#shared/lib';
 import { commonErrors, errors } from '#shared/responses';
@@ -68,7 +68,7 @@ export const issueTypeRoutes = new Elysia({
     '/projects/:projectKey/issue-types/:typeId',
     async ({ params, project }) => {
       await deleteIssueType(params.typeId, project.id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: issueTypeParams,

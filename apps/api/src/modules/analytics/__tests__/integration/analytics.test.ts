@@ -81,6 +81,7 @@ describe('analytics', () => {
         overdue: 0,
         unassigned: 0,
         closedLast7d: 0,
+        createdLast7d: 0,
       });
     });
 

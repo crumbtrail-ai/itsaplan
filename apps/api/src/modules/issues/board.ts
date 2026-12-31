@@ -3,7 +3,7 @@ import { inArray, sql } from 'drizzle-orm';
 import { groupBy } from '#shared/lib';
 import { attachmentEtag, INLINE_IMAGE } from '#modules/attachments/storage';
 import type { ProjectRow } from '#modules/projects/service';
-import { checklists } from './checklists';
+import { listChecklists } from './checklists';
 import { boardLinks, toBoardLinks } from './links';
 import { activeIssueRows, fieldValues, toIssueRow } from './service';
 import { attachExtensionSources } from './sources';
@@ -28,7 +28,6 @@ export async function boardIssuesByProject(projects: ProjectRow[]) {
     fieldValues,
     links: boardLinks,
     subtaskCount,
-    checklists,
     preview: sql<{ publicId: string; s3Key: string } | null>`(
       SELECT json_build_object('publicId', a.public_id, 's3Key', a.s3_key)
       FROM ${issueAttachment} a
@@ -36,14 +35,15 @@ export async function boardIssuesByProject(projects: ProjectRow[]) {
         AND btrim(split_part(a.content_type, ';', 1)) ~* ${INLINE_IMAGE.source}
       ORDER BY a.created_at, a.id LIMIT 1)`,
   });
-  const issues = rows.map(({ links, subtaskCount, checklists, preview, ...row }) => ({
+  const lists = await Promise.all(rows.map((row) => listChecklists(row.issue.id)));
+  const issues = rows.map(({ links, subtaskCount, preview, ...row }, at) => ({
     ...toIssueRow(row),
     ...(preview && {
       imagePreviewUrl: `/attachments/${preview.publicId}/raw?v=${attachmentEtag(preview.s3Key).slice(1, -1)}`,
     }),
     links: toBoardLinks(links),
     subtaskCount,
-    checklists,
+    checklists: lists[at]!,
   }));
   const groups = groupBy(await attachExtensionSources(issues), (issue) => issue.projectId);
   return new Map(

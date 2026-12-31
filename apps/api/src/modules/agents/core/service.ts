@@ -338,18 +338,9 @@ export async function agentsForCaller(
   agents: AiAgentRow[],
 ): Promise<(AiAgentRow & { canManage: boolean })[]> {
   if (runsTeam(membership.role)) return agents.map((agent) => ({ ...agent, canManage: true }));
-  const [memberOf, reached] = await Promise.all([
-    memberProjectIds(membership.teamId, membership.userId),
-    projectAccesses(membership.userId, {
-      projectIds: agents.flatMap((agent) => agent.projects.map((p) => p.id)),
-      includeArchived: true,
-    }),
-  ]);
-  const mine = new Set(memberOf);
+  const mine = new Set(await memberProjectIds(membership.teamId, membership.userId));
   return agents.map((agent) => ({
     ...agent,
-    projects: agent.projects.filter((p) => reached.has(p.id)),
-    fieldTriggers: agent.fieldTriggers.filter((trigger) => reached.has(trigger.projectId)),
     canManage: agent.projects.every((p) => mine.has(p.id)),
   }));
 }

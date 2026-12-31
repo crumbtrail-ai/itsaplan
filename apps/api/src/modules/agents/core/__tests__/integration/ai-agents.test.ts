@@ -1235,10 +1235,10 @@ describe('ai agents', () => {
     });
     expect(mine.data?.agent.projects.map((p) => p.key)).toEqual(['MKT']);
 
-    // Their set replaces only what they see: OPS is out of their view and stays attached.
+    // Their set replaces only their own projects: OPS stays attached.
     const detached = await agent.projects.put({ projectIds: [] });
     expect(detached.status).toBe(200);
-    expect(detached.data?.projects).toEqual([]);
+    expect(detached.data?.projects.map((p) => p.key)).toEqual(['OPS']);
     const kept = await agents(asOwner, teamId)({ agentId: created.data!.agent.id }).get();
     expect(kept.data?.projects.map((p) => p.key)).toEqual(['OPS']);
   });

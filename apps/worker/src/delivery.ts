@@ -1,4 +1,4 @@
-import { pinnedFetch, UrlNotAllowedError } from '@repo/net';
+import { pinnedFetch } from '@repo/net';
 import { signPayload } from '@repo/crypto';
 
 export interface DeliverInput {
@@ -72,7 +72,7 @@ export async function deliver(input: DeliverInput): Promise<DeliveryResult> {
     // failure, or the timeout is transient.
     return {
       ok: false,
-      retryable: !(err instanceof UrlNotAllowedError),
+      retryable: err instanceof Error && err.name === 'TimeoutError',
       error: err instanceof Error ? err.message : 'request failed',
     };
   }

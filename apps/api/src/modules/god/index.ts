@@ -26,7 +26,7 @@ import { requireGod } from '#shared/access';
 import { HttpError, rethrowDuplicate } from '#shared/lib';
 import { accessErrors, commonErrors, errors } from '#shared/responses';
 import { paginate } from '#shared/pagination';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { SCIM_BASE_URL } from '#modules/scim/resource';
 import { listJoinTargets, resolveJoinTarget } from '#modules/join-requests/auto-join';
 import {
@@ -912,7 +912,7 @@ export const godRoutes = new Elysia({ name: 'god', detail: { tags: ['God'] } })
         throw new HttpError(400, 'Delete the AI agent from its project instead');
       }
       await deleteInstanceUser(params.userId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: userParams,
@@ -1079,7 +1079,7 @@ export const godRoutes = new Elysia({ name: 'god', detail: { tags: ['God'] } })
         throw new HttpError(409, 'This role is in use');
       }
       await deleteRole(null, params.roleId, null);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: roleParams,

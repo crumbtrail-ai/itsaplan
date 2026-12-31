@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { HttpError } from '#shared/lib';
@@ -83,7 +83,7 @@ export const modelPriceRoutes = new Elysia({
     async ({ standing, params }) => {
       if (!(await deleteModelPrice(standing.workspaceId, params.priceId)))
         throw new HttpError(404, 'Price not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       workspaceManager: true,

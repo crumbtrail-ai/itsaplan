@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { assertMcpAllowed, guards } from '#shared/guards';
 import { commonErrors, errors } from '#shared/responses';
 import { mcpTool } from '#mcp/generate';
@@ -176,7 +176,7 @@ export const projectTemplateRoutes = new Elysia({
     '/workspaces/:workspaceId/template-publisher/code',
     async ({ body }) => {
       await requestPublisherCode(body.email);
-      return noContent();
+      return emptyAnswer();
     },
     {
       workspaceManager: true,
@@ -230,7 +230,7 @@ export const projectTemplateRoutes = new Elysia({
     '/workspaces/:workspaceId/template-publisher',
     async ({ standing }) => {
       await unlinkTemplatePublisher(standing.workspaceId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       workspaceManager: true,
@@ -270,7 +270,7 @@ export const projectTemplateRoutes = new Elysia({
     '/workspaces/:workspaceId/project-templates/:templateId/publication',
     async ({ standing, params }) => {
       await unpublishTemplate(standing.workspaceId, params.templateId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       workspaceManager: true,
@@ -342,7 +342,7 @@ export const projectTemplateRoutes = new Elysia({
     async ({ standing, params }) => {
       await unpublishTemplate(standing.workspaceId, params.templateId);
       await deleteProjectTemplate(standing.workspaceId, params.templateId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       workspaceManager: true,

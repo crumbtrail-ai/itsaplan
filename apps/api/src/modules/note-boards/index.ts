@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { getProjectAccess, requireUser } from '#shared/access';
@@ -304,7 +304,7 @@ export const noteBoardRoutes = new Elysia({
         }
       }
       await deleteNoteBoard(params.boardId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       permission: ['note_boards', 'delete'],

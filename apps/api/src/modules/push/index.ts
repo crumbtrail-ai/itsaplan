@@ -3,7 +3,7 @@ import { getWebPushConfig } from '@repo/db';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
 import { HttpError } from '#shared/lib';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { errors } from '#shared/responses';
 import {
   PushConfigResponse,
@@ -72,7 +72,7 @@ export const pushRoutes = new Elysia({ name: 'push', detail: { tags: ['Push'] } 
     '/push/subscriptions',
     async ({ user, body }) => {
       await deletePushSubscription(requireUser(user).id, body.endpoint);
-      return noContent();
+      return emptyAnswer();
     },
     {
       body: PushEndpointBody,

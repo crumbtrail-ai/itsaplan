@@ -1,7 +1,7 @@
 import { Elysia, t } from 'elysia';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { errors } from '#shared/responses';
 import { DiscordAccountResponse, DiscordLinkCompleteBody, DiscordLinkStartResponse } from './model';
 import { completeDiscordLink, getDiscordAccount, startDiscordLink, unlinkDiscord } from './service';
@@ -36,7 +36,7 @@ export const discordRoutes = new Elysia({ name: 'discord', detail: { tags: ['Dis
     '/discord/account',
     async ({ user }) => {
       await unlinkDiscord(requireUser(user).id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       response: { 204: t.Void(), ...errors(401) },
@@ -48,7 +48,7 @@ export const discordRoutes = new Elysia({ name: 'discord', detail: { tags: ['Dis
     '/discord/account/complete',
     async ({ user, body }) => {
       await completeDiscordLink(requireUser(user).id, body.code, body.state);
-      return noContent();
+      return emptyAnswer();
     },
     {
       body: DiscordLinkCompleteBody,

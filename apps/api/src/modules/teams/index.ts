@@ -2,7 +2,7 @@ import { Elysia, t } from 'elysia';
 import { assertProjectWritable, requireUser } from '#shared/access';
 import { authContext } from '#shared/auth-context';
 import { guards } from '#shared/guards';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { HttpError } from '#shared/lib';
 import { paginate } from '#shared/pagination';
 import { accessErrors, errors } from '#shared/responses';
@@ -350,7 +350,7 @@ export const teamRoutes = new Elysia({ name: 'teams', detail: { tags: ['Teams'] 
     '/teams/:teamId/avatar',
     async ({ membership }) => {
       await clearTeamAvatar(membership.teamId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       teamOwner: true,
@@ -364,7 +364,7 @@ export const teamRoutes = new Elysia({ name: 'teams', detail: { tags: ['Teams'] 
     '/teams/:teamId',
     async ({ membership }) => {
       await deleteTeam(membership.teamId, membership.userId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       teamOwner: true,
@@ -497,7 +497,7 @@ export const teamRoutes = new Elysia({ name: 'teams', detail: { tags: ['Teams'] 
     async ({ membership, params }) => {
       await requireTeamProject(membership.teamId, params.projectId);
       await deleteProject(params.projectId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       teamOwner: true,
@@ -517,7 +517,7 @@ export const teamRoutes = new Elysia({ name: 'teams', detail: { tags: ['Teams'] 
     '/teams/:teamId/members/:userId',
     async ({ body, membership, params }) => {
       await setTeamMemberRole(membership.teamId, membership, params.userId, body.role);
-      return noContent();
+      return emptyAnswer();
     },
     {
       teamManager: true,
@@ -538,7 +538,7 @@ export const teamRoutes = new Elysia({ name: 'teams', detail: { tags: ['Teams'] 
     '/teams/:teamId/members/:userId',
     async ({ membership, params }) => {
       await removeTeamMember(membership.teamId, membership.userId, params.userId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       teamOwner: true,
@@ -558,7 +558,7 @@ export const teamRoutes = new Elysia({ name: 'teams', detail: { tags: ['Teams'] 
     '/teams/:teamId/leave',
     async ({ membership }) => {
       await leaveTeam(membership.teamId, membership.userId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       teamMember: true,

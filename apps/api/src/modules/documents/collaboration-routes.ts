@@ -3,7 +3,7 @@ import { authContext } from '#shared/auth-context';
 import { guards } from '#shared/guards';
 import { requireUser } from '#shared/access';
 import { accessErrors, commonErrors, errors } from '#shared/responses';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { mcpTool } from '#mcp/generate';
 import { addReactionBody, CommentReactionResponse } from '#modules/issues/model';
 import { documentGuards } from './guards';
@@ -164,7 +164,7 @@ export const documentCollaborationRoutes = new Elysia({
     '/documents/:documentId/comments/:commentId',
     async ({ docs, params, user }) => {
       await deleteDocumentComment(docs, params.documentId, requireUser(user).id, params.commentId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       document: 'edit',
@@ -215,7 +215,7 @@ export const documentCollaborationRoutes = new Elysia({
         params.commentId,
         params.emoji,
       );
-      return noContent();
+      return emptyAnswer();
     },
     {
       document: 'edit',

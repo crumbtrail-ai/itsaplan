@@ -1,9 +1,9 @@
 import { afterEach, describe, it, expect, jest } from 'bun:test';
-import { noContent, SSE_HEARTBEAT_MS, sseResponse } from '../../http';
+import { emptyAnswer, SSE_HEARTBEAT_MS, sseResponse } from '../../http';
 
-describe('noContent', () => {
+describe('emptyAnswer', () => {
   it('is a 204 response with an empty body', () => {
-    const res = noContent();
+    const res = emptyAnswer();
     expect(res).toBeInstanceOf(Response);
     expect(res.status).toBe(204);
     expect(res.body).toBeNull();

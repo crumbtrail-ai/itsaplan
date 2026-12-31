@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards, entityGuard } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { checkPermission } from '#shared/access';
@@ -158,7 +158,7 @@ export const webhookRoutes = new Elysia({ name: 'webhooks', detail: { tags: ['We
     '/webhooks/:webhookId',
     async ({ params }) => {
       await deleteWebhook(params.webhookId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: webhookParams,

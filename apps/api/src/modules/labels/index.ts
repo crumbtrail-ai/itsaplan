@@ -1,6 +1,6 @@
 import { Elysia, t } from 'elysia';
 import { mcpTool } from '#mcp/generate';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { HttpError, rethrowDuplicate } from '#shared/lib';
 import { commonErrors, errors } from '#shared/responses';
@@ -77,7 +77,7 @@ export const labelRoutes = new Elysia({ name: 'labels', detail: { tags: ['Labels
     '/projects/:projectKey/labels/:labelId',
     async ({ params, project }) => {
       await deleteLabel(params.labelId, project.id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: labelParams,
@@ -142,7 +142,7 @@ export const labelRoutes = new Elysia({ name: 'labels', detail: { tags: ['Labels
     '/projects/:projectKey/label-groups/:groupId',
     async ({ params, project }) => {
       await deleteLabelGroup(params.groupId, project.id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: labelGroupParams,

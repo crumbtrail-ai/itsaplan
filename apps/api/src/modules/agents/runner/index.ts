@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { HttpError, storable } from '#shared/lib';
 import { commonErrors, errors } from '#shared/responses';
 import { runnerAuth } from '../runner-auth';
@@ -80,7 +80,7 @@ export const agentRunnerRoutes = new Elysia({
     async ({ agent, params, body }) => {
       const ok = await finishRun(agent, params.runId, storable(body));
       if (!ok) throw new HttpError(404, 'Run not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       runnerAgent: true,

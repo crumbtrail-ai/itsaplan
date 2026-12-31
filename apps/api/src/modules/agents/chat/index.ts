@@ -4,7 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { authContext } from '#shared/auth-context';
 import { guards } from '#shared/guards';
 import { requireUser } from '#shared/access';
-import { noContent, sseFrame, sseResponse } from '#shared/http';
+import { emptyAnswer, sseFrame, sseResponse } from '#shared/http';
 import { HttpError, storable } from '#shared/lib';
 import { commonErrors, errors } from '#shared/responses';
 import {
@@ -178,7 +178,7 @@ export const agentChatRoutes = new Elysia({ name: 'agent-chat', detail: { tags: 
       }
       const ok = await cancelMessage(params.messageId, params.agentId, caller.id);
       if (!ok) throw new HttpError(404, 'Message not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: chatMessageParams,
@@ -241,7 +241,7 @@ export const agentChatRoutes = new Elysia({ name: 'agent-chat', detail: { tags: 
       if (!(await cancelMessage(params.messageId, params.agentId, caller.id))) {
         throw new HttpError(404, 'Message not found');
       }
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: homeChatMessageParams,
@@ -317,7 +317,7 @@ export const agentChatRoutes = new Elysia({ name: 'agent-chat', detail: { tags: 
     async ({ agent, params, body }) => {
       const ok = await finishMessage(agent.id, params.messageId, storable(body));
       if (!ok) throw new HttpError(404, 'Message not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       runnerAgent: true,

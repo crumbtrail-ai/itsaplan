@@ -1,7 +1,7 @@
 import { Elysia, t } from 'elysia';
 import { requireBrowserSession, requireUser } from '#shared/access';
 import { authContext } from '#shared/auth-context';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { HttpError } from '#shared/lib';
 import { errors } from '#shared/responses';
 import { ConnectedApp, ConnectedAppParams } from './model';
@@ -35,7 +35,7 @@ export const connectedAppRoutes = new Elysia({
       if (!(await revokeConnectedApp(requireUser(user).id, params.clientId))) {
         throw new HttpError(404, 'Application not connected');
       }
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: ConnectedAppParams,

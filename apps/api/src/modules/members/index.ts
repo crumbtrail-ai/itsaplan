@@ -1,7 +1,7 @@
 import { Elysia, t } from 'elysia';
 import { mcpTool } from '#mcp/generate';
 import { paginate } from '#shared/pagination';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { authContext } from '#shared/auth-context';
 import { guards } from '#shared/guards';
 import {
@@ -138,7 +138,7 @@ export const memberRoutes = new Elysia({ name: 'members', detail: { tags: ['Memb
           'ALREADY_PROJECT_MEMBER',
         );
       }
-      return noContent();
+      return emptyAnswer();
     },
     {
       body: addMemberBody,
@@ -174,14 +174,14 @@ export const memberRoutes = new Elysia({ name: 'members', detail: { tags: ['Memb
 
       if (body.role === 'owner') {
         await setMembership(project.id, params.userId, 'owner', null, target);
-        return noContent();
+        return emptyAnswer();
       }
 
       const role = await getMemberRole(project.teamId, body.roleId);
       if (!role) throw new HttpError(400, "roleId does not belong to this project's team");
       await assertGrantablePermissions(project, user, role.permissions);
       await setMembership(project.id, params.userId, 'member', role.id, target);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: memberParams,
@@ -207,7 +207,7 @@ export const memberRoutes = new Elysia({ name: 'members', detail: { tags: ['Memb
     async ({ project, params, body }) => {
       const ok = await setMemberDescription(project.id, params.userId, body.description);
       if (!ok) throw new HttpError(404, 'Member not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: memberParams,
@@ -232,7 +232,7 @@ export const memberRoutes = new Elysia({ name: 'members', detail: { tags: ['Memb
       // passes this check). A non-owner cannot expel an owner.
       if (target === 'owner') await assertProjectAdmin(project, user);
       await removeMember(project.id, params.userId, target);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: memberParams,

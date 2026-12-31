@@ -1,6 +1,6 @@
 import { Elysia, t } from 'elysia';
 import { mcpTool } from '#mcp/generate';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards, requiresPermission } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { assertPermission, requireUser } from '#shared/access';
@@ -738,7 +738,7 @@ export const cycleRoutes = new Elysia({
     '/cycles/:cycleId',
     async ({ params }) => {
       await deleteCycle(params.cycleId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: cycleParams,

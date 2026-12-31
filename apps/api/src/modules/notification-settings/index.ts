@@ -1,7 +1,7 @@
 import { Elysia, t } from 'elysia';
 import { guards } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { commonErrors, accessErrors, errors } from '#shared/responses';
 import { teamParams } from '#modules/teams/model';
 import { workspaceParams } from '#modules/workspaces/model';
@@ -117,7 +117,7 @@ export const notificationSettingsRoutes = new Elysia({
     '/teams/:teamId/notification-settings',
     async ({ membership }) => {
       await removeTeamNotificationSettings(membership.teamId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       teamOwner: true,

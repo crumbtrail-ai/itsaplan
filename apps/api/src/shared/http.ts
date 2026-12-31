@@ -1,6 +1,6 @@
 // A 204 No Content response. Elysia serializes returned values, so deletes return
 // this explicit empty response instead of a body.
-export const noContent = () => new Response(null, { status: 204 });
+export const emptyAnswer = () => new Response(null, { status: 204 });
 
 // One Server-Sent Events frame: the JSON-encoded value, with the event id a client
 // passes back to resume from where it stopped when the caller numbers its events.

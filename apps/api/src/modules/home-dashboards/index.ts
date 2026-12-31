@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
 import { HttpError } from '#shared/lib';
@@ -113,7 +113,7 @@ export const homeDashboardRoutes = new Elysia({
     async ({ params, user }) => {
       const dashboard = await managedDashboard(params.dashboardId, requireUser(user).id);
       await deleteHomeDashboard(dashboard.id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: homeDashboardParams,

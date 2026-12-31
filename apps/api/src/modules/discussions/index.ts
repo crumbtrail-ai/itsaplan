@@ -2,7 +2,7 @@ import { Elysia, t } from 'elysia';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
 import { HttpError } from '#shared/lib';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { accessErrors, commonErrors } from '#shared/responses';
 import { seesWorkspace } from '#modules/workspaces/service';
 import {
@@ -128,7 +128,7 @@ export const discussionRoutes = new Elysia({
     '/discussions/:kind/:id/read',
     async ({ target, user, body }) => {
       await markDiscussionRead(target, requireUser(user).id, body?.through);
-      return noContent();
+      return emptyAnswer();
     },
     {
       discussion: true,
@@ -147,7 +147,7 @@ export const discussionRoutes = new Elysia({
     '/discussions/:kind/:id/following',
     async ({ target, user, body }) => {
       await setFollowing(target, requireUser(user).id, body.following);
-      return noContent();
+      return emptyAnswer();
     },
     {
       discussion: true,

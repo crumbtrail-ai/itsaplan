@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { HttpError, rethrowDuplicate } from '#shared/lib';
 import { commonErrors, errors } from '#shared/responses';
@@ -99,7 +99,7 @@ export const customFieldRoutes = new Elysia({
     async ({ project, params }) => {
       const deleted = await deleteCustomField(project.id, params.fieldId);
       if (!deleted) throw new HttpError(404, 'Custom field not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: fieldParams,

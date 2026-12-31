@@ -3,7 +3,7 @@ import { applyActionBody } from '#modules/actions/model';
 import { applyAction } from '#modules/actions/service';
 import { listIssueAgentRuns } from './agent-runs';
 import { mcpCompactTool, mcpTool } from '#mcp/generate';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import {
   guards,
   entityGuard,
@@ -1227,7 +1227,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
     async ({ params }) => {
       if (!(await removeIssueDevelopmentLink(params.issueId, params.linkId)))
         throw new HttpError(404, 'Development link not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: issueDevelopmentLinkParams,
@@ -1257,7 +1257,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
       const attachments = await deleteIssue(params.issueId, requireUser(user).id);
       if (!attachments) throw new HttpError(404, 'Issue not found');
       await purgeObjects([...fromSubtasks, ...attachments]);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: issueParams,
@@ -1391,7 +1391,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
     async ({ params, user }) => {
       const removed = await removeIssueLink(params.issueId, params.linkId, requireUser(user).id);
       if (!removed) throw new HttpError(404, 'Link not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: issueLinkParams,
@@ -1478,7 +1478,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
     async ({ params, user }) => {
       const removed = await deleteChecklist(params.checklistId, requireUser(user).id);
       if (!removed) throw new HttpError(404, 'Checklist not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: checklistParams,
@@ -1570,7 +1570,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
     async ({ params, user }) => {
       const removed = await deleteChecklistItem(params.itemId, requireUser(user).id);
       if (!removed) throw new HttpError(404, 'Checklist item not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: checklistItemParams,
@@ -1664,7 +1664,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
     async ({ params, user }) => {
       const removed = await deleteWorklog(params.worklogId, requireUser(user).id);
       if (!removed) throw new HttpError(404, 'Time entry not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: worklogParams,
@@ -1685,7 +1685,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
     '/issues/:issueId/favorite',
     async ({ params, user }) => {
       await addFavorite(requireUser(user).id, 'issue', params.issueId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: issueParams,
@@ -1702,7 +1702,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
     '/issues/:issueId/favorite',
     async ({ params, user }) => {
       await removeFavorite(requireUser(user).id, 'issue', params.issueId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: issueParams,
@@ -1978,7 +1978,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
     async ({ params, user, projectId }) => {
       const removed = await deleteComment(params.commentId, requireUser(user).id, projectId);
       if (!removed) throw new HttpError(404, 'Comment not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: commentParams,
@@ -2022,7 +2022,7 @@ export const issueRoutes = new Elysia({ name: 'issues', detail: { tags: ['Issues
     '/comments/:commentId/reactions/:emoji',
     async ({ params, user }) => {
       await removeReaction(params.commentId, requireUser(user).id, params.emoji);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: reactionParams,

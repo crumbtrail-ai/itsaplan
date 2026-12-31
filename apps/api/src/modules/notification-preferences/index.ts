@@ -2,7 +2,7 @@ import { Elysia, t } from 'elysia';
 import { guards } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { accessErrors, commonErrors, errors } from '#shared/responses';
 import {
   AccountNotificationPreferencesPatch,
@@ -49,7 +49,7 @@ export const notificationPreferenceRoutes = new Elysia({
     '/account/notification-preferences',
     async ({ user, body }) => {
       await updateAccountPreferences(requireUser(user).id, body);
-      return noContent();
+      return emptyAnswer();
     },
     {
       body: AccountNotificationPreferencesPatch,

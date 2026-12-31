@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
 import { errors } from '#shared/responses';
@@ -28,7 +28,7 @@ export const avatarRoutes = new Elysia({ name: 'avatars', detail: { tags: ['Avat
     async ({ user: sessionUser }) => {
       const current = requireUser(sessionUser);
       await clearUserAvatar(current.id, sessionUser?.image);
-      return noContent();
+      return emptyAnswer();
     },
     {
       response: { 204: t.Void(), ...errors(401) },

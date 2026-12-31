@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent, sseFrame, sseResponse } from '#shared/http';
+import { emptyAnswer, sseFrame, sseResponse } from '#shared/http';
 import { guards, requiresPermission } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { projectsWithPermission, requireUser, type TeamMembership } from '#shared/access';
@@ -383,7 +383,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
       const agent = await requireVisibleAgent(params.agentId, membership);
       await assertFullAgentAccess(membership, params.agentId);
       await clearUserAvatar(agent.userId, agent.image);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: agentParams,
@@ -544,7 +544,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
       await assertFullAgentAccess(membership, params.agentId);
       const ok = await deleteAgent(params.agentId, membership.teamId);
       if (!ok) throw new HttpError(404, 'Agent not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: agentParams,
@@ -756,7 +756,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
     async ({ params, project, user }) => {
       const agent = await projectChatAgent(params.agentId, project.id);
       await starThread(agent, requireUser(user).id, params.threadId, true);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: threadParams,
@@ -771,7 +771,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
     async ({ params, project, user }) => {
       const agent = await projectChatAgent(params.agentId, project.id);
       await starThread(agent, requireUser(user).id, params.threadId, false);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: threadParams,
@@ -805,7 +805,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
     async ({ params, project, body, user }) => {
       const agent = await projectChatAgent(params.agentId, project.id);
       await renameThread(agent, requireUser(user).id, params.threadId, body.title);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: threadParams,
@@ -823,7 +823,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
     async ({ params, project, user }) => {
       const agent = await projectChatAgent(params.agentId, project.id);
       await deleteThread(agent, requireUser(user).id, params.threadId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: threadParams,
@@ -932,7 +932,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
     '/ai-agents/:agentId/threads/:threadId/favorite',
     async ({ params, chatAgent, user }) => {
       await starThread(chatAgent, requireUser(user).id, params.threadId, true);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: homeThreadParams,
@@ -946,7 +946,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
     '/ai-agents/:agentId/threads/:threadId/favorite',
     async ({ params, chatAgent, user }) => {
       await starThread(chatAgent, requireUser(user).id, params.threadId, false);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: homeThreadParams,
@@ -973,7 +973,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
     '/ai-agents/:agentId/threads/:threadId',
     async ({ params, chatAgent, body, user }) => {
       await renameThread(chatAgent, requireUser(user).id, params.threadId, body.title);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: homeThreadParams,
@@ -988,7 +988,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
     '/ai-agents/:agentId/threads/:threadId',
     async ({ params, chatAgent, user }) => {
       await deleteThread(chatAgent, requireUser(user).id, params.threadId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: homeThreadParams,

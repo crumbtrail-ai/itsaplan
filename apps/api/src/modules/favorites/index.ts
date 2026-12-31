@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
 import { accessErrors, commonErrors } from '#shared/responses';
@@ -45,7 +45,7 @@ export const favoriteRoutes = new Elysia({ name: 'favorites', detail: { tags: ['
     '/workspaces/:workspaceId/favorites',
     async ({ params, user }) => {
       await clearFavorites(params.workspaceId, requireUser(user).id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: workspaceParams,
@@ -118,7 +118,7 @@ export const favoriteRoutes = new Elysia({ name: 'favorites', detail: { tags: ['
     '/favorites/folders/:folderId',
     async ({ params, user }) => {
       await deleteFavoriteFolder(params.folderId, requireUser(user).id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: favoriteFolderParams,

@@ -4,7 +4,7 @@ import { guards } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { assertPermission, requireBrowserSession, requireUser } from '#shared/access';
 import { HttpError } from '#shared/lib';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { accessErrors, commonErrors, errors } from '#shared/responses';
 import {
   AvailableGitRepositoryPageResponse,
@@ -126,7 +126,7 @@ export const gitSettingsRoutes = new Elysia({
     '/teams/:teamId/settings/git/connections/:connectionId',
     async ({ membership, params }) => {
       await disconnectGitProvider(membership.teamId, params.connectionId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       teamManager: true,
@@ -250,7 +250,7 @@ export const gitSettingsRoutes = new Elysia({
     '/projects/:projectKey/settings/git/connections/:connectionId/repositories/:repositoryId',
     async ({ project, params }) => {
       await disconnectRepository(project.id, params.connectionId, params.repositoryId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       permission: ['repositories', 'edit'],
@@ -407,7 +407,7 @@ export const gitAccountRoutes = new Elysia({
     async ({ user, params }) => {
       if (!(await disconnectGitAccount(requireUser(user).id, params.accountId)))
         throw new HttpError(404, 'Account not connected');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: gitAccountParams,

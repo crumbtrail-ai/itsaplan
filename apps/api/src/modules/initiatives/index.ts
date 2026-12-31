@@ -1,6 +1,6 @@
 import { Elysia, t, type DocumentDecoration } from 'elysia';
 import { mcpImageTool, mcpTool } from '#mcp/generate';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards, requiresPermission } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { assertPermission, readableProjectIds, requireUser } from '#shared/access';
@@ -581,7 +581,7 @@ export const initiativeRoutes = new Elysia({
     '/initiatives/:initiativeId/favorite',
     async ({ params, user }) => {
       await addFavorite(requireUser(user).id, 'initiative', params.initiativeId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: initiativeParams,
@@ -598,7 +598,7 @@ export const initiativeRoutes = new Elysia({
     '/initiatives/:initiativeId/favorite',
     async ({ params, user }) => {
       await removeFavorite(requireUser(user).id, 'initiative', params.initiativeId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: initiativeParams,
@@ -650,7 +650,7 @@ export const initiativeRoutes = new Elysia({
       const keys = await initiativeAttachmentKeys(params.initiativeId);
       await deleteInitiative(params.initiativeId);
       await deleteObjects(keys);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: initiativeParams,
@@ -757,7 +757,7 @@ export const initiativeRoutes = new Elysia({
     '/initiative-comments/:commentId',
     async ({ params }) => {
       await deleteInitiativeComment(params.commentId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: initiativeCommentParams,
@@ -801,7 +801,7 @@ export const initiativeRoutes = new Elysia({
     '/initiative-comments/:commentId/reactions/:emoji',
     async ({ params, user }) => {
       await removeReaction(params.commentId, requireUser(user).id, params.emoji);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: reactionParams,
@@ -1012,7 +1012,7 @@ export const initiativeRoutes = new Elysia({
       // Row is already gone; a failed object delete only orphans bytes, so don't
       // fail the request over it.
       await deleteAttachmentObject(row.s3Key);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: publicIdParams,

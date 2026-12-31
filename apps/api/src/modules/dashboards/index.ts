@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards, entityGuard } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { HttpError } from '#shared/lib';
@@ -97,7 +97,7 @@ export const dashboardRoutes = new Elysia({ name: 'dashboards', detail: { tags: 
     '/dashboards/:dashboardId',
     async ({ params }) => {
       await deleteDashboard(params.dashboardId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: dashboardParams,

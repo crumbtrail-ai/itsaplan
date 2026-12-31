@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { HttpError } from '#shared/lib';
@@ -216,7 +216,7 @@ export const agentSkillRoutes = new Elysia({
     async ({ params, membership }) => {
       const ok = await deleteSkill(params.skillId, { teamId: membership.teamId });
       if (!ok) throw new HttpError(404, 'Skill not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: skillParams,

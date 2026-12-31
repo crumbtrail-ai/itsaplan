@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { authContext } from '#shared/auth-context';
 import { requireUser } from '#shared/access';
 import { HttpError } from '#shared/lib';
@@ -104,7 +104,7 @@ export const boardRoutes = new Elysia({ name: 'boards', detail: { tags: ['Boards
     async ({ params, user }) => {
       const board = await managedBoard(params.boardId, requireUser(user).id);
       await deleteBoard(board.id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: boardParams,
@@ -120,7 +120,7 @@ export const boardRoutes = new Elysia({ name: 'boards', detail: { tags: ['Boards
       const userId = requireUser(user).id;
       await visibleBoard(params.boardId, userId);
       await addFavorite(userId, 'board', params.boardId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: boardParams,
@@ -138,7 +138,7 @@ export const boardRoutes = new Elysia({ name: 'boards', detail: { tags: ['Boards
       const userId = requireUser(user).id;
       await visibleBoard(params.boardId, userId);
       await removeFavorite(userId, 'board', params.boardId);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: boardParams,

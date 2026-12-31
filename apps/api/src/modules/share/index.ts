@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { guards, entityGuard } from '#shared/guards';
 import { authContext } from '#shared/auth-context';
 import { HttpError } from '#shared/lib';
@@ -157,7 +157,7 @@ export const shareRoutes = new Elysia({ name: 'share', detail: { tags: ['Share']
     async ({ params }) => {
       const ok = await disableIssueShare(params.issueId);
       if (!ok) throw new HttpError(404, 'Issue not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: shareIssueParams,
@@ -192,7 +192,7 @@ export const shareRoutes = new Elysia({ name: 'share', detail: { tags: ['Share']
     async ({ params }) => {
       const ok = await disableViewShare(params.viewId);
       if (!ok) throw new HttpError(404, 'View not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: shareViewParams,
@@ -236,7 +236,7 @@ export const shareRoutes = new Elysia({ name: 'share', detail: { tags: ['Share']
     async ({ params }) => {
       const ok = await disableDocumentShare(params.documentId);
       if (!ok) throw new HttpError(404, 'Document not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: shareDocumentParams,

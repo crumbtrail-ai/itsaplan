@@ -1,6 +1,6 @@
 import { Elysia, t } from 'elysia';
 import { mcpTool } from '#mcp/generate';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import { paginate } from '#shared/pagination';
 import { authContext } from '#shared/auth-context';
 import { guards } from '#shared/guards';
@@ -311,7 +311,7 @@ export const inviteRoutes = new Elysia({ name: 'invites', detail: { tags: ['Invi
     async ({ project, params }) => {
       const removed = await deleteProjectInvite(project.id, params.inviteId);
       if (!removed) throw new HttpError(404, 'Invite not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: inviteParams,
@@ -495,7 +495,7 @@ export const inviteRoutes = new Elysia({ name: 'invites', detail: { tags: ['Invi
     async ({ membership, params }) => {
       const removed = await deleteTeamInvite(membership.teamId, params.inviteId);
       if (!removed) throw new HttpError(404, 'Invite not found');
-      return noContent();
+      return emptyAnswer();
     },
     {
       teamManager: true,
@@ -554,7 +554,7 @@ export const inviteRoutes = new Elysia({ name: 'invites', detail: { tags: ['Invi
     async ({ params, user }) => {
       const { invite } = await loadActionableInvite(params.token, user);
       await rejectInvite(invite.id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: tokenParams,

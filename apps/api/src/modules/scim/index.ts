@@ -1,7 +1,7 @@
 import { Elysia, t } from 'elysia';
 import { verifyScimToken } from '@repo/auth';
 import { HttpError } from '#shared/lib';
-import { noContent } from '#shared/http';
+import { emptyAnswer } from '#shared/http';
 import {
   SCIM_CONTENT_TYPE,
   SCIM_PREFIX,
@@ -311,7 +311,7 @@ const scimHandlers = new Elysia({
     '/Users/:id',
     async ({ workspaceId, params }) => {
       await deleteScimUser(workspaceId, params.id);
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: resourceParams,
@@ -436,7 +436,7 @@ const scimHandlers = new Elysia({
       if (!(await deleteScimGroup(workspaceId, params.id))) {
         throw new ScimError(404, `Group '${params.id}' not found`);
       }
-      return noContent();
+      return emptyAnswer();
     },
     {
       params: resourceParams,

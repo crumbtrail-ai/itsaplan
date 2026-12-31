@@ -15,7 +15,6 @@ import {
   issueWatcher,
   initiative,
   label,
-  notification,
   lockIssueTree,
   project as projectTable,
   projectColumn,
@@ -269,11 +268,6 @@ export async function moveIssue(
       .where(
         and(inArray(issueWatcher.issueId, movedIds), notInArray(issueWatcher.userId, [...members])),
       );
-    // The inbox reads the project from the notification and the number from the issue.
-    await tx
-      .update(notification)
-      .set({ projectId: target.id })
-      .where(inArray(notification.issueId, movedIds));
     return tx
       .update(agentRun)
       .set({ status: 'canceled', executionStartedAt: null, finishedAt: sql`now()` })

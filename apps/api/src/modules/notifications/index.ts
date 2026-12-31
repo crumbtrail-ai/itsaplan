@@ -118,10 +118,7 @@ export const notificationRoutes = new Elysia({
         projectIds: body?.projectIds,
         teamIds: body?.teamIds,
         workspaceId: body?.workspaceId,
-        types: body?.types,
-        fromUserId: body?.from,
-        includeRead: body?.includeRead,
-        includeSnoozed: body?.includeSnoozed ?? true,
+        includeSnoozed: true,
         mcpOnly: isMcpRequest(request.headers),
       });
       return { count };

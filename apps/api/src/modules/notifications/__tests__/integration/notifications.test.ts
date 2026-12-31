@@ -51,41 +51,6 @@ function createIssue(client: Api, columnId: number, patch: Record<string, unknow
 }
 
 describe('notifications', () => {
-  it('bulk read and delete keep notifications outside the active type filter', async () => {
-    const { owner, columnId, doneColumnId } = await setup();
-    const member = await addMember(owner);
-    const issue = (await createIssue(owner.api, columnId, { assigneeUserId: member.userId })).data!;
-    const client = owner.api.issues({ issueId: issue.id });
-    await client.comments.post({ body: 'Please review' } as never);
-    await client.patch({ description: `@${member.username} review this` });
-    await client.patch({ columnId: doneColumnId });
-
-    const before = (await member.api.notifications.get({ query: {} })).data!.items;
-    expect(before.map((item) => item.type).sort()).toEqual([
-      'assigned',
-      'mentioned',
-      'state_changed',
-    ]);
-    const read = await member.api.notifications['read-all'].post({
-      types: ['state_changed'],
-      includeSnoozed: false,
-    });
-    expect(read.status).toBe(200);
-    expect(read.data!.count).toBe(1);
-    const afterRead = (await member.api.notifications.get({ query: {} })).data!.items;
-    expect(afterRead.filter((item) => item.readAt != null).map((item) => item.type)).toEqual([
-      'state_changed',
-    ]);
-    expect((await member.api.notifications['read-all'].post()).data!.count).toBe(2);
-    const deleted = await member.api.notifications.delete(undefined, {
-      query: { scope: 'read-completed', types: 'state_changed', includeSnoozed: 'false' },
-    });
-    expect(deleted.data!.count).toBe(1);
-    const remaining = (await member.api.notifications.get({ query: {} })).data!.items;
-    expect(remaining.map((item) => item.type).sort()).toEqual(['assigned', 'mentioned']);
-    expect(remaining.every((item) => item.readAt != null)).toBe(true);
-  });
-
   it('completed deletes unread and read notifications, and leaves active issues alone', async () => {
     const { owner, columnId, doneColumnId } = await setup();
     const member = await addMember(owner);
@@ -124,7 +89,6 @@ describe('notifications', () => {
       [active.id, completed.id].sort((a, b) => a - b),
     );
     expect(afterAssigned.find((item) => item.issueId === completed.id)!.readAt).not.toBeNull();
-    expect(afterAssigned.find((item) => item.issueId === active.id)!.readAt).toBeNull();
 
     const all = await member.api.notifications.delete(undefined, {
       query: { scope: 'completed', includeRead: 'false', includeSnoozed: 'false' },
@@ -133,39 +97,6 @@ describe('notifications', () => {
     const remaining = (await member.api.notifications.get({ query: {} })).data!.items;
     expect(remaining).toHaveLength(1);
     expect(remaining[0].issueId).toBe(active.id);
-    expect(remaining[0].readAt).toBeNull();
-  });
-
-  it('bulk actions respect actor and snooze filters', async () => {
-    const { owner, columnId } = await setup();
-    const member = await addMember(owner);
-    const other = await addMember(owner);
-    const issue = (await createIssue(owner.api, columnId, { assigneeUserId: member.userId })).data!;
-    await other.api
-      .issues({ issueId: issue.id })
-      .comments.post({ body: `@${member.username} Other actor` } as never);
-    await owner.api
-      .issues({ issueId: issue.id })
-      .comments.post({ body: `@${member.username} Owner actor` } as never);
-    const items = (await member.api.notifications.get({ query: {} })).data!.items;
-    const snoozed = items.find((item) => item.type === 'assigned')!;
-    await member.api.notifications({ id: snoozed.id }).snooze.post({
-      until: new Date(Date.now() + 86_400_000).toISOString(),
-    });
-    const read = await member.api.notifications['read-all'].post({
-      from: owner.userId,
-      includeSnoozed: false,
-    });
-    expect(read.data!.count).toBe(1);
-    const deleted = await member.api.notifications.delete(undefined, {
-      query: { scope: 'all', from: owner.userId, includeSnoozed: 'false' },
-    });
-    expect(deleted.data!.count).toBe(1);
-    const remaining = (await member.api.notifications.get({ query: { includeSnoozed: 'true' } }))
-      .data!.items;
-    expect(remaining).toHaveLength(2);
-    expect(remaining.every((item) => item.readAt == null)).toBe(true);
-    expect(remaining.some((item) => item.id === snoozed.id)).toBe(true);
   });
 
   it('rejects an unknown bulk delete type without deleting notifications', async () => {

@@ -1143,13 +1143,6 @@ export async function assertIssueLabels(projectId: number, labelIds?: number[]):
   if (rows.length !== ids.length) throw new HttpError(400, 'Labels must belong to this project');
 }
 
-// ISO 'YYYY-MM-DD' strings order correctly as plain strings. One date alone, or
-// the two equal, is fine.
-function assertDateOrder(startDate?: string | null, dueDate?: string | null) {
-  if (startDate && dueDate && dueDate < startDate)
-    throw new HttpError(400, 'Due date must not precede the start date');
-}
-
 // Atomic per-project sequence number (the "-42" in "MKT-42"): the UPDATE takes a
 // row lock on project, so concurrent createIssue calls for the same project never
 // hand out the same number.
@@ -1178,7 +1171,6 @@ export async function createIssue(
   if (!opts?.skipWipLimit) await assertWipLimit(input.columnId);
   await assertIssueType(project.id, input.typeId);
   if (input.parentId != null) await assertProjectFeature(project.id, 'subtasks');
-  assertDateOrder(input.startDate, input.dueDate);
   // Also checked by setIssueLabels below, but here it fails before the issue exists.
   await assertIssueLabels(project.id, input.labelIds);
   // A named but unresolved import assignee stays unassigned. Blank cells use the column default.
@@ -1443,12 +1435,6 @@ export async function updateIssue(
   // A move to another project can make the transfer target invalid before assertCycle.
   if (opts?.onlyIfOpenInCycle != null && before.cycleId !== opts.onlyIfOpenInCycle) return null;
 
-  // Each date is checked against the effective other one: a patch sets one date
-  // and leaves the stored value of the other in force.
-  assertDateOrder(
-    patch.startDate !== undefined ? patch.startDate : before.startDate,
-    patch.dueDate !== undefined ? patch.dueDate : before.dueDate,
-  );
   const requestedAssignee = await resolveIssueAssignee(
     before.projectId,
     patch.assigneeUserId,

@@ -79,6 +79,7 @@ export interface StatsDto {
   overdue: number;
   unassigned: number;
   closedLast7d: number;
+  createdLast7d: number;
 }
 
 const OPEN_STATES = sql`${projectColumn.stateType} NOT IN ('completed', 'canceled')`;
@@ -98,6 +99,7 @@ export async function getStats(projectIds: number[]): Promise<StatsDto> {
       overdue: sql<number>`(count(*) FILTER (WHERE ${OPEN_STATES} AND ${issue.dueDate} < CURRENT_DATE))::int`,
       unassigned: sql<number>`(count(*) FILTER (WHERE ${OPEN_STATES} AND ${issue.assigneeUserId} IS NULL))::int`,
       closedLast7d: sql<number>`(SELECT count(*) FROM (${closings(projectIds, sql`now() - interval '7 days'`)}) c)::int`,
+      createdLast7d: sql<number>`(count(*) FILTER (WHERE ${issue.createdAt} >= now() - interval '7 days'))::int`,
     })
     .from(issue)
     .innerJoin(projectColumn, eq(projectColumn.id, issue.columnId))

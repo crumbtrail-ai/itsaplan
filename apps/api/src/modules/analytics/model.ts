@@ -11,6 +11,7 @@ export const StatsDto = t.Object({
   overdue: t.Number(),
   unassigned: t.Number(),
   closedLast7d: t.Number(),
+  createdLast7d: t.Number(),
 });
 
 const BreakdownItem = t.Object({

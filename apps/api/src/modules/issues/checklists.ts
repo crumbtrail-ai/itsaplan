@@ -153,47 +153,15 @@ export async function listChecklists(issueId: number): Promise<ChecklistRow[]> {
   return (await checklistsByIssue([issueId])).get(issueId) ?? [];
 }
 
-// The checklists of several issues, by issue. Two reads joined in memory rather than
-// one row-multiplying join, so a checklist with no items still comes back.
+// The checklists of several issues, by issue. An issue without any has no entry.
 export async function checklistsByIssue(issueIds: number[]): Promise<Map<number, ChecklistRow[]>> {
   const byIssue = new Map<number, ChecklistRow[]>();
   if (issueIds.length === 0) return byIssue;
-  const lists = await db
-    .select({ ...checklistColumns, issueId: issueChecklist.issueId })
-    .from(issueChecklist)
-    .where(inArray(issueChecklist.issueId, issueIds))
-    .orderBy(asc(issueChecklist.position), asc(issueChecklist.id));
-  if (lists.length === 0) return byIssue;
-
-  const items = await db
-    .select({
-      id: issueChecklistItem.id,
-      checklistId: issueChecklistItem.checklistId,
-      content: issueChecklistItem.content,
-      done: issueChecklistItem.done,
-      position: issueChecklistItem.position,
-    })
-    .from(issueChecklistItem)
-    .where(
-      inArray(
-        issueChecklistItem.checklistId,
-        lists.map((list) => list.id),
-      ),
-    )
-    .orderBy(asc(issueChecklistItem.position), asc(issueChecklistItem.id));
-
-  const byChecklist = new Map<number, ChecklistItemRow[]>();
-  for (const { checklistId, ...item } of items) {
-    const bucket = byChecklist.get(checklistId);
-    if (bucket) bucket.push(item);
-    else byChecklist.set(checklistId, [item]);
-  }
-  for (const { issueId, ...list } of lists) {
-    const row = { ...list, items: byChecklist.get(list.id) ?? [] };
-    const bucket = byIssue.get(issueId);
-    if (bucket) bucket.push(row);
-    else byIssue.set(issueId, [row]);
-  }
+  const rows = await db
+    .select({ id: issue.id, lists: checklists })
+    .from(issue)
+    .where(inArray(issue.id, issueIds));
+  for (const row of rows) if (row.lists.length > 0) byIssue.set(row.id, row.lists);
   return byIssue;
 }
 

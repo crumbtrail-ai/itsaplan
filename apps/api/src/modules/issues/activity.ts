@@ -905,7 +905,7 @@ export async function logIssueUpdate(
       from: textSide(before.startDate),
       to: textSide(after.startDate),
     });
-  if (before.dueDate !== after.dueDate)
+  if (before.dueDate && before.dueDate !== after.dueDate)
     events.push({
       action: 'due_date',
       from: textSide(before.dueDate),

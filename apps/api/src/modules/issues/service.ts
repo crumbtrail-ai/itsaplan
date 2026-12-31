@@ -1421,6 +1421,23 @@ function openInCycle(projectId: number, cycleId: number) {
 // throwing. Automations set it, because they run after the write that triggered
 // them — a throw there would report a move that already succeeded as failed, and
 // abort the rest of the batch the automation is working through.
+// The fields a receiver of issue.updated acts on.
+const WATCHED = [
+  'title',
+  'description',
+  'columnId',
+  'typeId',
+  'priority',
+  'assigneeUserId',
+  'delegateUserId',
+  'initiativeId',
+  'cycleId',
+] as const;
+
+function differs(before: IssueSnapshot, after: IssueSnapshot): boolean {
+  return WATCHED.some((field) => before[field] !== after[field]);
+}
+
 export async function updateIssue(
   id: number,
   patch: IssuePatch,
@@ -1528,7 +1545,7 @@ export async function updateIssue(
     if (before.parentId !== after.parentId)
       await recordParentChange(id, before.parentId, after.parentId, actor);
     if (changed) {
-      await emitIssueEvent('issue.updated', after, actor);
+      if (differs(before, afterSnapshot)) await emitIssueEvent('issue.updated', after, actor);
       // Granular events fire in addition to issue.updated when their field changed.
       if (before.assigneeUserId !== after.assigneeUserId)
         await emitIssueEvent('issue.assigned', after, actor);

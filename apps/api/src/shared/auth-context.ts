@@ -12,6 +12,7 @@ import {
 import { HttpError } from './lib';
 import { countKeyRequests } from './key-rate-limit';
 import { getActingUser, getMcpClientRequest, getMcpOAuthToken } from './mcp-request';
+import { nameSignedIn, replayedUserId } from './recorder';
 
 // GET routes that need no session. The raw attachment and avatar bytes routes
 // must work in <img>/<video> and external fetches. The invite lookup
@@ -42,9 +43,12 @@ export type SessionUser = SessionResult['user'];
 // every planner route and the MCP surface pass through.
 export const authContext = new Elysia({ name: 'auth-context' }).resolve(
   { as: 'scoped' },
-  async ({ request, path }): Promise<{ user: SessionUser | null }> => {
+  async ({ request, path, set }): Promise<{ user: SessionUser | null }> => {
     const user = await requestUser(request);
-    if (user) return { user: await signedIn(user) };
+    if (user) {
+      await nameSignedIn(request, set.headers, user.id);
+      return { user: await signedIn(user) };
+    }
     // The public raw-attachment route has no session and needs none.
     if (request.method === 'GET' && PUBLIC_GET.test(path)) return { user: null };
     throw new HttpError(401, 'Authentication required');
@@ -56,7 +60,7 @@ export const authContext = new Elysia({ name: 'auth-context' }).resolve(
 // its headers, as does the agent an approved call is carried out for. Whether the account
 // may act is left to the caller.
 export async function requestUser(request: Request): Promise<SessionUser | null> {
-  const actingUserId = getActingUser(request);
+  const actingUserId = getActingUser(request) ?? (await replayedUserId(request));
   if (actingUserId) return userById(actingUserId);
   const session = await getSessionFromHeaders(request.headers);
   // A session made from a key carries the key's id. A tool call dispatched from POST /mcp
